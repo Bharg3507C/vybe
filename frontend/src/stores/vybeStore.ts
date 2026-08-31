@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { loadSaved, saveData, addSongToHistory, recordTournament, loadChampions, ChampionStat } from '../utils/persistence'
+import { apiUrl } from '../config'
 import { playDing, playApplause, playSwoosh, playButtonTap, playReactionPop, playCountdownTick, playCountdownGo, playCelebration, playMicOn, playMicOff, playEnterRoom, playThrow, playStarTap, playBeatDrop } from '../utils/sounds'
 
 export interface Track {
@@ -798,7 +799,7 @@ export const useVybeStore = create<VybeState>((set, get) => ({
     set({ isSearching: true })
     const suffix = get().karaokeMode ? ' karaoke instrumental' : ''
     try {
-      const res = await fetch(`/api/youtube/search?q=${encodeURIComponent(query + suffix)}&maxResults=10`)
+      const res = await fetch(apiUrl(`/api/youtube/search?q=${encodeURIComponent(query + suffix)}&maxResults=10`))
       const data = await res.json()
       set({ searchResults: data.results || [], isSearching: false })
     } catch { set({ searchResults: [], isSearching: false }) }
@@ -1139,7 +1140,7 @@ export const useVybeStore = create<VybeState>((set, get) => ({
   fetchLyrics: async (artist, title) => {
     set({ lyricsLoading: true })
     try {
-      const res = await fetch(`/api/lyrics?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(title)}`)
+      const res = await fetch(apiUrl(`/api/lyrics?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(title)}`))
       const data = await res.json()
       if (Array.isArray(data.synced) && data.synced.length > 0) {
         // Build duet line assignments if a partner is present
@@ -1529,7 +1530,7 @@ export const useVybeStore = create<VybeState>((set, get) => ({
 
   generateSmartQueue: async (artist, currentTitle) => {
     try {
-      const res = await fetch(`/api/youtube/smart-queue?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(currentTitle)}`)
+      const res = await fetch(apiUrl(`/api/youtube/smart-queue?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(currentTitle)}`))
       const data = await res.json()
       if (data.queue?.length) set({ queue: data.queue, queueIndex: -1 })
     } catch {}

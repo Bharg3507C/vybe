@@ -1,0 +1,18 @@
+# Render.com blueprint for the VYBE backend (Express + Socket.IO).
+# Vercel is serverless and can't host the WebSocket server, so the backend lives here.
+# In the Render dashboard, add YOUTUBE_API_KEY as a secret env var after import.
+services:
+  - type: web
+    name: vybe-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: YOUTUBE_API_KEY
+        sync: false          # set this secret in the Render dashboard
+      - key: YOUTUBE_REGION
+        value: US
+      - key: NODE_VERSION
+        value: 20

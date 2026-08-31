@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useVybeStore } from './stores/vybeStore'
 import { useRoomStore, ROOM_THEMES, THROWABLE_ITEMS } from './stores/roomStore'
 import { playButtonTap, playSwoosh, playThrow, playDance } from './utils/sounds'
+import { socketUrl } from './config'
 import MiniPlayer from './components/MiniPlayer'
 import YouTubePlayer from './components/YouTubePlayer'
 import LandingPage from './components/LandingPage'
@@ -1831,7 +1832,7 @@ function useSocketConnection() {
     import('socket.io-client').then(({ io }) => {
       // Effect was cleaned up before the dynamic import resolved
       if (cancelled) return
-      const socket = io(window.location.origin.replace(':3003', ':5003').replace(':3002', ':5003'))
+      const socket = io(socketUrl())
       activeSocket = socket
       const myName = useVybeStore.getState().myName || 'You'
       ;(window as any).__vybeRoomCode = roomCode
